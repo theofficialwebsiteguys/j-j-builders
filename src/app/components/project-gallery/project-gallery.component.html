@@ -1,0 +1,15 @@
+<div class="gallery">
+  @for (image of images; track image.src; let i = $index) {
+    <button
+      type="button"
+      class="gallery__item"
+      appReveal
+      [class.reveal-delay-1]="i % 3 === 1"
+      [class.reveal-delay-2]="i % 3 === 2"
+      (click)="imageClick.emit(i)"
+      [attr.aria-label]="'Open image ' + (i + 1) + ' of ' + images.length"
+    >
+      <img [src]="image.src" [alt]="image.alt" loading="lazy" />
+    </button>
+  }
+</div>

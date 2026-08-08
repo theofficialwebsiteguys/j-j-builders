@@ -1,0 +1,22 @@
+<section class="work-header section--dark section--tight">
+  <div class="container">
+    <p class="eyebrow" appReveal>Our Work</p>
+    <h1 class="display-title work-header__title" appReveal>Real Projects. Real Craftsmanship.</h1>
+    <p class="body-lede work-header__lede" appReveal>
+      Every project below is real work completed by J&amp;J Building &amp; Restoration — roofing, decks, additions
+      and ground-up builds across Southern New Hampshire.
+    </p>
+  </div>
+</section>
+
+<section class="work-list section--dark section--tight">
+  <div class="container">
+    <div class="work-grid">
+      @for (project of projects; track project.slug; let i = $index) {
+        <app-project-card [project]="project" [priority]="i === 0"></app-project-card>
+      }
+    </div>
+  </div>
+</section>
+
+<app-estimate-cta backgroundImage="assets/project2/1.jpg"></app-estimate-cta>

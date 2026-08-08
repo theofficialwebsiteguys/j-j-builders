@@ -1,0 +1,39 @@
+<section class="svc-header section--dark section--tight">
+  <div class="container">
+    <p class="eyebrow" appReveal>What We Do</p>
+    <h1 class="display-title svc-header__title" appReveal>Built For Every Stage Of Your Home.</h1>
+    <p class="body-lede svc-header__lede" appReveal>
+      From the roof down to the deck, J&amp;J handles every stage of a project with the same standard of
+      craftsmanship — whether it’s a single repair or a ground-up build.
+    </p>
+  </div>
+</section>
+
+@for (service of services; track service.slug; let i = $index) {
+  <section
+    class="svc-row"
+    [id]="service.slug"
+    [class.svc-row--alt]="i % 2 === 1"
+    [class.section--dark]="i % 2 === 0"
+    [class.section--surface]="i % 2 === 1"
+  >
+    <div class="container svc-row__grid">
+      <div class="svc-row__media" appReveal>
+        <img [src]="service.image" [alt]="service.imageAlt" loading="lazy" />
+      </div>
+      <div class="svc-row__copy">
+        <span class="svc-row__index" appReveal>{{ service.index }}</span>
+        <h2 class="svc-row__title" appReveal>{{ service.title }}</h2>
+        <p class="svc-row__desc" appReveal>{{ service.description }}</p>
+        @if (service.relatedProjectSlug) {
+          <a [routerLink]="['/our-work', service.relatedProjectSlug]" class="svc-row__link" appReveal>
+            See This Work
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.4" /></svg>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<app-estimate-cta backgroundImage="assets/project5/1.jpg"></app-estimate-cta>

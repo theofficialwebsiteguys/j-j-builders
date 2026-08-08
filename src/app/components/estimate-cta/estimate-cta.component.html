@@ -1,0 +1,16 @@
+<section class="estimate-cta" [class.estimate-cta--compact]="compact">
+  @if (backgroundImage) {
+    <img class="estimate-cta__bg" [src]="backgroundImage" alt="" loading="lazy" />
+    <div class="estimate-cta__scrim"></div>
+  }
+
+  <div class="container estimate-cta__inner">
+    <h2 class="estimate-cta__title" appReveal>
+      @for (line of titleLines; track $index) {
+        <span>{{ line }}</span>
+      }
+    </h2>
+    <p class="estimate-cta__subtitle" appReveal>{{ subtitle }}</p>
+    <a routerLink="/contact" class="btn btn-gold estimate-cta__btn" appReveal>Get a Free Estimate</a>
+  </div>
+</section>

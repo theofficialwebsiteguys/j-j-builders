@@ -1,0 +1,56 @@
+<header class="navbar" [class.is-scrolled]="isScrolled() || isMenuOpen()">
+  <div class="navbar__inner container">
+    <a routerLink="/" class="navbar__brand" aria-label="J & J Building & Restoration — Home" (click)="closeMenu()">
+      <img src="assets/logo.png" alt="J & J Building & Restoration LLC logo" width="44" height="44" />
+      <span class="navbar__brand-text">
+        <span class="navbar__brand-line1">J&amp;J</span>
+        <span class="navbar__brand-line2">Building &amp; Restoration</span>
+      </span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Primary">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        >{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="navbar__cta">
+      <a routerLink="/contact" class="btn btn-gold">Get a Free Estimate</a>
+    </div>
+
+    <button
+      type="button"
+      class="navbar__toggle"
+      [class.is-open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="mobile-menu"
+      aria-label="Toggle menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!--
+  Rendered as a sibling of <header>, not nested inside it: the scrolled navbar
+  uses backdrop-filter, which creates a new containing block for `position: fixed`
+  descendants and would collapse this panel's height if it lived inside <header>.
+-->
+<div class="mobile-menu" id="mobile-menu" [class.is-open]="isMenuOpen()">
+  <nav class="mobile-menu__links" aria-label="Mobile">
+    @for (link of navLinks; track link.path) {
+      <a [routerLink]="link.path" (click)="closeMenu()">{{ link.label }}</a>
+    }
+  </nav>
+  <div class="mobile-menu__footer">
+    <a routerLink="/contact" class="btn btn-gold" (click)="closeMenu()">Get a Free Estimate</a>
+    <p class="mobile-menu__tag">Built Right. Built Strong.</p>
+  </div>
+</div>

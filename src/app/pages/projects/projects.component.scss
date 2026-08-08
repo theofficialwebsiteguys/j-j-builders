@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.work-header {
+  padding-top: clamp(7.5rem, 14vw, 10rem);
+}
+
+.work-header__title {
+  margin-top: 1rem;
+  max-width: 18ch;
+}
+
+.work-header__lede {
+  margin-top: 1.5rem;
+  max-width: 56ch;
+  color: var(--text-on-dark-muted);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.work-grid > app-project-card {
+  grid-column: span 6;
+  aspect-ratio: 4 / 3.3;
+}
+
+.work-grid > app-project-card:nth-child(3n + 1) {
+  grid-column: span 12;
+  aspect-ratio: 21 / 9;
+}
+
+@media (max-width: 900px) {
+  .work-grid > app-project-card:nth-child(3n + 1) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 700px) {
+  .work-grid > app-project-card,
+  .work-grid > app-project-card:nth-child(3n + 1) {
+    grid-column: span 12;
+    aspect-ratio: 4 / 3.3;
+  }
+}

@@ -1,0 +1,114 @@
+:host {
+  display: block;
+  background: var(--jj-black);
+  color: var(--jj-steel);
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+  padding-block: 4rem 3rem;
+}
+
+@media (max-width: 900px) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    padding-block: 3rem 2.5rem;
+  }
+}
+
+.site-footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.site-footer__logo span {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--jj-white);
+  letter-spacing: 0.02em;
+}
+
+.site-footer__tag {
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jj-gold);
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.site-footer__col a {
+  font-size: 0.88rem;
+  color: var(--jj-steel);
+  transition: color var(--dur-fast) var(--ease-out);
+  width: fit-content;
+}
+
+.site-footer__col a:hover {
+  color: var(--jj-gold-light);
+}
+
+.site-footer__heading {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jj-white);
+  margin-bottom: 0.3rem;
+}
+
+.site-footer__muted {
+  font-size: 0.82rem;
+  color: var(--jj-muted);
+  line-height: 1.5;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  font-size: 0.78rem;
+  color: var(--jj-muted);
+  flex-wrap: wrap;
+}
+
+.site-footer__cta-link {
+  color: var(--jj-gold);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-footer__cta-link:hover {
+  color: var(--jj-gold-light);
+}

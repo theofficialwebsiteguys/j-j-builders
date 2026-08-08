@@ -1,0 +1,45 @@
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__brand">
+      <a routerLink="/" class="site-footer__logo">
+        <img src="assets/logo.png" alt="J & J Building & Restoration LLC logo" width="46" height="46" />
+        <span>J&amp;J Building &amp; Restoration</span>
+      </a>
+      <p class="site-footer__tag">Built Right. Built Strong.</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Footer navigation">
+      <span class="site-footer__heading">Navigation</span>
+      <a routerLink="/">Home</a>
+      <a routerLink="/services">Services</a>
+      <a routerLink="/our-work">Our Work</a>
+      <a routerLink="/about">About</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Services">
+      <span class="site-footer__heading">Services</span>
+      @for (service of services; track service.slug) {
+        <a routerLink="/services">{{ service.title }}</a>
+      }
+    </nav>
+
+    <div class="site-footer__col">
+      <span class="site-footer__heading">Contact</span>
+      <a href="tel:+16035550123">(603) 555-0123</a>
+      <a href="mailto:info&#64;jjbuildingrestoration.com">info&#64;jjbuildingrestoration.com</a>
+      <p class="site-footer__muted">Serving Southern New Hampshire<br />Placeholder — confirm service area</p>
+      <div class="site-footer__social">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="J&amp;J on Facebook">Facebook</a>
+        <a href="https://yelp.com" target="_blank" rel="noopener noreferrer" aria-label="J&amp;J on Yelp">Yelp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider container"></div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ year }} J &amp; J Building &amp; Restoration LLC. All rights reserved.</p>
+    <a routerLink="/contact" class="site-footer__cta-link">Get a Free Estimate &rarr;</a>
+  </div>
+</footer>

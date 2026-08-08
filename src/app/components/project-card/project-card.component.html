@@ -1,0 +1,20 @@
+<a class="project-card" [routerLink]="['/our-work', project.slug]">
+  <img
+    class="project-card__img"
+    [src]="project.coverImage"
+    [alt]="project.coverAlt"
+    [loading]="priority ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority ? 'high' : 'auto'"
+  />
+  <div class="project-card__scrim"></div>
+  <div class="project-card__content">
+    <span class="project-card__category">{{ project.category }}</span>
+    <h3 class="project-card__title">{{ project.title }}</h3>
+    <span class="project-card__view">
+      View Project
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+        <path d="M0 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </span>
+  </div>
+</a>

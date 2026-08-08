@@ -1,0 +1,70 @@
+<section class="about-header section--dark section--tight">
+  <div class="container">
+    <p class="eyebrow" appReveal>About J&amp;J</p>
+    <h1 class="display-title about-header__title" appReveal>Built On Craftsmanship, Not Shortcuts.</h1>
+    <p class="body-lede about-header__lede" appReveal>
+      A hands-on building and restoration company focused on quality work, clear communication, and long-term
+      relationships with the homeowners we work for.
+    </p>
+  </div>
+</section>
+
+<section class="about-story section section--light">
+  <div class="container about-story__grid">
+    <div class="about-story__media" appReveal>
+      <img
+        src="assets/project4/16.jpg"
+        alt="Finished screened porch and deck built by J&J Building & Restoration"
+        loading="lazy"
+      />
+    </div>
+    <div class="about-story__copy">
+      <span class="eyebrow" appReveal>Our Story</span>
+      <h2 class="section-title about-story__title" appReveal>The People Behind Every Project.</h2>
+      <!-- CONTENT NEEDED: replace with J&J's real founding story, owner bio and years of experience. -->
+      <div class="about-story__placeholder" appReveal>
+        <span class="about-story__placeholder-tag">Content needed</span>
+        <p>
+          This is where the real J&amp;J story goes — who started the company, what led to it, and what the
+          team stands for today. Replace this paragraph with that story before launch.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-approach section section--dark">
+  <div class="container about-approach__grid">
+    <div class="about-approach__header">
+      <span class="eyebrow" appReveal>How We Work</span>
+      <h2 class="section-title" appReveal>Every Job, Same Standard.</h2>
+    </div>
+    <div class="about-approach__list">
+      @for (item of approach; track item.num; let i = $index) {
+        <div class="about-approach__item" appReveal [class.reveal-delay-1]="i % 2 === 1">
+          <span class="about-approach__num">{{ item.num }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="about-showcase section--surface section--tight">
+  <div class="container">
+    <span class="eyebrow" appReveal>Work You Can See</span>
+    <h2 class="section-title about-showcase__title" appReveal>The Work Speaks For Itself.</h2>
+    <div class="about-showcase__grid" appReveal>
+      @for (project of showcaseProjects; track project.slug) {
+        <app-project-card [project]="project"></app-project-card>
+      }
+    </div>
+  </div>
+</section>
+
+<app-estimate-cta
+  subtitle="Ready to talk about your project? Reach out and let’s get started."
+></app-estimate-cta>

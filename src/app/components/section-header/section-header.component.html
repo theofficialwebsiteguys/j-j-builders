@@ -1,0 +1,16 @@
+<div class="section-header" [class.section-header--center]="align === 'center'" [class.section-header--light]="theme === 'light'">
+  @if (eyebrow) {
+    <p class="eyebrow" appReveal>{{ eyebrow }}</p>
+  }
+  <h2 class="section-header__title" appReveal>
+    @for (line of titleLines; track $index) {
+      <span
+        class="section-header__line"
+        [class.is-gold]="accentLast && $index === titleLines.length - 1"
+      >{{ line }}</span>
+    }
+  </h2>
+  @if (subtitle) {
+    <p class="section-header__subtitle" appReveal>{{ subtitle }}</p>
+  }
+</div>

@@ -1,0 +1,239 @@
+:host {
+  display: block;
+}
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  /* Above .mobile-menu so the logo + close button stay visible when the panel is open. */
+  z-index: 1002;
+  background: linear-gradient(to bottom, rgba(8, 9, 10, 0.55), transparent);
+  border-bottom: 1px solid transparent;
+  transition: background 320ms var(--ease-out), border-color 320ms var(--ease-out);
+}
+
+.navbar.is-scrolled {
+  background: rgba(8, 9, 10, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--line-on-dark);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 84px;
+}
+
+@media (max-width: 1023px) {
+  .navbar__inner {
+    height: 68px;
+  }
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.navbar__brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.navbar__brand-line1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--jj-white);
+}
+
+.navbar__brand-line2 {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jj-steel);
+}
+
+@media (max-width: 480px) {
+  .navbar__brand-line2 {
+    display: none;
+  }
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2.1rem;
+  margin-inline-start: auto;
+}
+
+.navbar__links a {
+  position: relative;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jj-silver);
+  padding-block: 0.4rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--jj-gold);
+  transition: right var(--dur-med) var(--ease-out);
+}
+
+.navbar__links a:hover,
+.navbar__links a.is-active {
+  color: var(--jj-white);
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.is-active::after {
+  right: 0;
+}
+
+.navbar__cta {
+  flex-shrink: 0;
+}
+
+.navbar__cta .btn {
+  padding: 0.75rem 1.4rem;
+}
+
+@media (max-width: 1023px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+}
+
+/* ---- Hamburger ---- */
+
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-inline-start: auto;
+  position: relative;
+}
+
+.navbar__toggle span {
+  display: block;
+  height: 2px;
+  background: var(--jj-white);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
+}
+
+.navbar__toggle span:nth-child(1) { width: 26px; }
+.navbar__toggle span:nth-child(2) { width: 20px; }
+.navbar__toggle span:nth-child(3) { width: 26px; }
+
+.navbar__toggle.is-open span {
+  width: 26px;
+}
+
+.navbar__toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navbar__toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (max-width: 1023px) {
+  .navbar__toggle {
+    display: flex;
+  }
+}
+
+/* ---- Mobile slide-out ---- */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: var(--jj-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7.5rem 1.75rem 2.5rem;
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+  visibility: hidden;
+}
+
+.mobile-menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobile-menu__links a {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--jj-white);
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line-on-dark);
+}
+
+.mobile-menu__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-menu__footer .btn {
+  width: 100%;
+}
+
+.mobile-menu__tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--jj-muted);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none;
+  }
+}

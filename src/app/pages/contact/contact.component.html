@@ -1,0 +1,165 @@
+<section class="contact-header section--dark section--tight">
+  <div class="container">
+    <p class="eyebrow" appReveal>Get In Touch</p>
+    <h1 class="display-title contact-header__title" appReveal>Let’s Talk About Your Project.</h1>
+    <p class="body-lede contact-header__lede" appReveal>
+      Call us directly or send over a few details below — either way, you’ll hear back from a real person, not a
+      call center.
+    </p>
+  </div>
+</section>
+
+<section class="contact section--dark section--tight">
+  <div class="container contact__grid">
+    <div class="contact-info" appReveal>
+      <a href="tel:+16035550123" class="contact-info__phone">
+        <span class="contact-info__phone-label">Call For A Free Estimate</span>
+        <span class="contact-info__phone-number">(603) 555-0123</span>
+      </a>
+
+      <div class="divider"></div>
+
+      <dl class="contact-info__list">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:info&#64;jjbuildingrestoration.com">info&#64;jjbuildingrestoration.com</a></dd>
+        </div>
+        <div>
+          <dt>Service Area</dt>
+          <dd>Southern New Hampshire <span class="contact-info__note">(placeholder — confirm area)</span></dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Mon–Fri, 7:00am–5:00pm <span class="contact-info__note">(placeholder — confirm hours)</span></dd>
+        </div>
+        <div>
+          <dt>Follow</dt>
+          <dd class="contact-info__social">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://yelp.com" target="_blank" rel="noopener noreferrer">Yelp</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="contact-form" appReveal>
+      @if (submitted()) {
+        <div class="contact-form__success">
+          <span class="eyebrow">Request Received</span>
+          <h2 class="section-title">Thanks — We’ll Be In Touch.</h2>
+          <p>We’ve received your project details and will reach out shortly to talk next steps.</p>
+        </div>
+      } @else {
+        <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                [(ngModel)]="model.name"
+                #nameField="ngModel"
+                [class.is-invalid]="nameField.invalid && (nameField.touched || contactForm.submitted)"
+              />
+              @if (nameField.invalid && (nameField.touched || contactForm.submitted)) {
+                <span class="field__error">Please enter your name.</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                required
+                [(ngModel)]="model.phone"
+                #phoneField="ngModel"
+                [class.is-invalid]="phoneField.invalid && (phoneField.touched || contactForm.submitted)"
+              />
+              @if (phoneField.invalid && (phoneField.touched || contactForm.submitted)) {
+                <span class="field__error">Please enter a phone number.</span>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              email
+              [(ngModel)]="model.email"
+              #emailField="ngModel"
+              [class.is-invalid]="emailField.invalid && (emailField.touched || contactForm.submitted)"
+            />
+            @if (emailField.invalid && (emailField.touched || contactForm.submitted)) {
+              <span class="field__error">Please enter a valid email address.</span>
+            }
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="projectType">Project Type</label>
+              <select
+                id="projectType"
+                name="projectType"
+                required
+                [(ngModel)]="model.projectType"
+                #typeField="ngModel"
+                [class.is-invalid]="typeField.invalid && (typeField.touched || contactForm.submitted)"
+              >
+                <option value="" disabled selected>Select One</option>
+                @for (type of serviceTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+              @if (typeField.invalid && (typeField.touched || contactForm.submitted)) {
+                <span class="field__error">Please select a project type.</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="projectLocation">Project Location</label>
+              <input
+                id="projectLocation"
+                name="projectLocation"
+                type="text"
+                placeholder="Town / City"
+                required
+                [(ngModel)]="model.projectLocation"
+                #locationField="ngModel"
+                [class.is-invalid]="locationField.invalid && (locationField.touched || contactForm.submitted)"
+              />
+              @if (locationField.invalid && (locationField.touched || contactForm.submitted)) {
+                <span class="field__error">Please enter the project location.</span>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              [(ngModel)]="model.message"
+              #messageField="ngModel"
+              [class.is-invalid]="messageField.invalid && (messageField.touched || contactForm.submitted)"
+            ></textarea>
+            @if (messageField.invalid && (messageField.touched || contactForm.submitted)) {
+              <span class="field__error">Please tell us a bit about your project.</span>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-gold contact-form__submit">Request a Free Estimate</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

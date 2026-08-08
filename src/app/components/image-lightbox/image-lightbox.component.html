@@ -1,0 +1,49 @@
+@if (isOpen && activeIndex !== null) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="images[activeIndex].alt"
+    #panel
+    tabindex="-1"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div class="lightbox__backdrop" (click)="close()"></div>
+
+    <button type="button" class="lightbox__close" (click)="close()" aria-label="Close gallery">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2 2L18 18M18 2L2 18" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="lightbox__nav lightbox__nav--prev"
+      (click)="prev()"
+      aria-label="Previous image"
+      [disabled]="images.length < 2"
+    >
+      <svg width="14" height="24" viewBox="0 0 14 24" fill="none" aria-hidden="true">
+        <path d="M12 2L2 12L12 22" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </button>
+
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" [src]="images[activeIndex].src" [alt]="images[activeIndex].alt" />
+      <figcaption class="lightbox__counter">{{ activeIndex + 1 }} / {{ images.length }}</figcaption>
+    </figure>
+
+    <button
+      type="button"
+      class="lightbox__nav lightbox__nav--next"
+      (click)="next()"
+      aria-label="Next image"
+      [disabled]="images.length < 2"
+    >
+      <svg width="14" height="24" viewBox="0 0 14 24" fill="none" aria-hidden="true">
+        <path d="M2 2L12 12L2 22" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </button>
+  </div>
+}
