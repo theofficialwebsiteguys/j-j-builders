@@ -84,9 +84,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
   readonly galleryPreviewImages: ProjectImage[] = [
     { src: 'assets/project1/3.jpg', alt: 'Roof tear-off in progress, shingles removed down to decking' },
     { src: 'assets/project2/4.jpg', alt: 'Lakefront cottage under construction with black railings' },
-    { src: 'assets/project4/6.jpg', alt: 'New composite deck and pergola framing' },
+    { src: 'assets/project7/6.jpg', alt: 'Finished deck with staircases down to the yard on both ends' },
     { src: 'assets/project3/2.jpg', alt: 'Framed home addition under construction' },
-    { src: 'assets/project6/2.jpg', alt: 'Standing-seam metal roof installation in progress' },
+    { src: 'assets/project8/1000001614.jpg', alt: 'Freshly stained covered front porch' },
     { src: 'assets/project5/3.jpg', alt: 'Elevated screened porch framing under construction' },
     { src: 'assets/project1/11.jpg', alt: 'Roofing crew at work on a steep roofline' },
     { src: 'assets/project2/7.jpg', alt: 'Floor framing for a lakefront cottage with lake views' },
@@ -144,7 +144,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.seo.set({
       title: 'Premium Building, Remodeling & Restoration',
       description:
-        'J & J Building & Restoration LLC delivers premium roofing, decks, additions and full-property restoration across Southern New Hampshire. Built right. Built strong.',
+        'J & J Building & Restoration LLC delivers premium roofing, decks, additions and full-property restoration across New Hampshire, with a focus on the Lakes Region. Built right. Built strong.',
       image: '/assets/project4/17.jpg',
     });
   }

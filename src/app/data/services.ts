@@ -29,9 +29,9 @@ export const SERVICES: Service[] = [
     summary: 'Composite decks, pergolas and screened porches built to be lived in.',
     description:
       'Composite and pressure-treated decks, pergolas and screened-in porches — engineered for the long haul and finished with the same attention to detail as the inside of your home.',
-    image: 'assets/project4/17.jpg',
-    imageAlt: 'Finished home exterior with a new screened porch and composite deck',
-    relatedProjectSlug: 'deck-porch-roof-renewal',
+    image: 'assets/project7/9.jpg',
+    imageAlt: 'Finished deck with modern white and black railing',
+    relatedProjectSlug: 'custom-deck-builds',
   },
   {
     index: '03',

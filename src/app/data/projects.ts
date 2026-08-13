@@ -52,6 +52,28 @@ export const PROJECTS: Project[] = [
     images: buildImages('project2', 8, 'Lakefront cottage new construction'),
   },
   {
+    slug: 'custom-deck-builds',
+    title: 'Custom Deck Builds',
+    category: 'Outdoor Living',
+    summary:
+      'A showcase of recent deck builds — framed from the ground up, finished with wood and PVC railing systems, and stained to hold up against New England seasons.',
+    coverImage: 'assets/project7/9.jpg',
+    coverAlt: 'Finished deck with white and black modern railing',
+    featured: true,
+    images: [
+      { src: 'assets/project7/1.jpg', alt: 'New deck framing on a lake-view home, ready for decking boards' },
+      { src: 'assets/project7/2.jpg', alt: 'Crew framing a large new deck addition' },
+      { src: 'assets/project7/5.jpg', alt: 'Finished deck with natural wood railings overlooking the yard' },
+      { src: 'assets/project7/6.jpg', alt: 'Finished deck with staircases down to the yard on both ends' },
+      { src: 'assets/project7/7.jpg', alt: 'New exterior stairs built off an elevated deck' },
+      { src: 'assets/project7/8.jpg', alt: 'Finished deck with white PVC railing and a black privacy lattice panel' },
+      { src: 'assets/project7/9.jpg', alt: 'Finished deck with modern white and black railing' },
+      { src: 'assets/project8/1000001613.jpg', alt: 'Close-up of freshly stained deck boards' },
+      { src: 'assets/project8/1000001614.jpg', alt: 'Freshly stained covered front porch' },
+      { src: 'assets/project8/1000001615.jpg', alt: 'Crew staining the front porch steps' },
+    ],
+  },
+  {
     slug: 'garage-addition',
     title: 'Garage & Addition Build',
     category: 'Additions',
@@ -92,8 +114,25 @@ export const PROJECTS: Project[] = [
       'A full standing-seam metal roof replacement, built for long-term durability and a clean, low-profile architectural line.',
     coverImage: 'assets/project6/4.jpg',
     coverAlt: 'Home exterior with a newly installed silver standing-seam metal roof',
-    featured: true,
+    featured: false,
     images: buildImages('project6', 4, 'Standing seam metal roof replacement'),
+  },
+  {
+    slug: 'walkout-basement-remodel',
+    title: 'Walkout Basement Remodel',
+    category: 'Basement Remodel',
+    summary:
+      'A full lower-level renovation — new wide-plank flooring, a rebuilt fireplace surround and staircase, plus an attached covered outdoor structure finished with lattice skirting.',
+    coverImage: 'assets/project7/4.jpg',
+    coverAlt: 'Finished basement living area with wide-plank flooring and a floor-to-ceiling fireplace',
+    featured: false,
+    images: [
+      { src: 'assets/project7/3.jpg', alt: 'New wide-plank flooring meeting the fireplace hearth' },
+      { src: 'assets/project7/4.jpg', alt: 'Finished basement living area with wide-plank flooring and a floor-to-ceiling fireplace' },
+      { src: 'assets/project7/12.jpg', alt: 'New interior staircase with painted risers and wood treads' },
+      { src: 'assets/project7/11.jpg', alt: 'Framing for a covered outdoor structure off the walkout level' },
+      { src: 'assets/project7/10.jpg', alt: 'Lattice skirting panel being installed beneath the outdoor structure' },
+    ],
   },
 ];
 

@@ -21,7 +21,7 @@ export class ProjectsComponent implements OnInit {
     this.seo.set({
       title: 'Our Work',
       description:
-        'Browse completed J & J Building & Restoration projects — roofing, decks, additions and new construction across Southern New Hampshire.',
+        'Browse completed J & J Building & Restoration projects — roofing, decks, additions and new construction across New Hampshire, with a focus on the Lakes Region.',
     });
   }
 }
